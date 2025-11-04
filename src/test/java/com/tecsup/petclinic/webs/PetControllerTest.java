@@ -12,24 +12,40 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.ActiveProfiles;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 /**
  * 
  */
 @AutoConfigureMockMvc
 @SpringBootTest
 @Slf4j
+@TestPropertySource(properties = {
+        "spring.datasource.url=jdbc:h2:mem:petclinic;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false",
+        "spring.datasource.hikari.jdbc-url=jdbc:h2:mem:petclinic;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.datasource.hikari.driver-class-name=org.h2.Driver",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=",
+        "spring.jpa.hibernate.ddl-auto=none",
+        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
+        "spring.sql.init.mode=always",
+        "spring.test.database.replace=NONE",
+        "spring.profiles.active=h2"
+})
+@ActiveProfiles("h2")
 public class PetControllerTest {
 
     private static final ObjectMapper om = new ObjectMapper();
 
-	@Autowired
-	private MockMvc mockMvc;
-	
+    @Autowired
+    private MockMvc mockMvc;
 	@Test
 	public void testFindAllPets() throws Exception {
 
